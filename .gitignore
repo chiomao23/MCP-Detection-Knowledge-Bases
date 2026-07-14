@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+
+# Downloaded by download_hayabusa.py — the binary plus a nested checkout of
+# Yamato-Security's own rules repo (has its own .git/), not this project's source.
+hayabusa/
+
+# Cached MITRE ATT&CK Enterprise STIX bundle, fetched on first use by
+# _load_attack_techniques() in server.py — re-fetchable, not source.
+attack-data/

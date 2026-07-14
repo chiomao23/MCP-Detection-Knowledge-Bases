@@ -1,0 +1,20 @@
+# Normal-behavior baselines — what "expected" looks like in this environment,
+# so a detection can be judged against it instead of in isolation.
+# Edit this file to reflect your real baselines — the entries below are a
+# placeholder example showing the expected shape, not measured data.
+# Exposed via the detection://environment/baselines MCP resource.
+baselines:
+  - name: Admin logon hours
+    applies_to: domain_controller
+    description: Domain admin accounts should only authenticate 08:00-18:00 local time on weekdays.
+    deviation_signal: Security EventID 4624 for a privileged account outside this window.
+
+  - name: Approved remote access tooling
+    applies_to: workstation
+    description: Only the corporate VPN client and helpdesk-managed TeamViewer are approved for remote access.
+    deviation_signal: Process creation for unapproved RMM/remote-access tools (AnyDesk, ScreenConnect, etc.).
+
+  - name: LOLBin usage
+    applies_to: all
+    description: powershell.exe / rundll32.exe / mshta.exe are expected only from IT admin accounts or known scheduled tasks.
+    deviation_signal: process_creation events for these binaries under a standard-user context.

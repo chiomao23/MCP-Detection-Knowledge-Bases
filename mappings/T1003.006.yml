@@ -1,0 +1,11 @@
+technique_id: T1003.006
+name: "OS Credential Dumping: DCSync"
+tactic: credential-access
+description: >
+  Adversaries abuse the Directory Replication Service protocol to pull
+  password hashes for any account directly from Active Directory, mimicking
+  the replication behavior of a real Domain Controller.
+rules:
+  - id: ab8f27b3-e8ef-433f-9072-3f3669a074ad
+    title: Active Directory DCSync Replication Request
+    path: rules/credential_access_dcsync.yml

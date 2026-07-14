@@ -1,0 +1,10 @@
+technique_id: T1550.002
+name: "Use Alternate Authentication Material: Pass the Hash"
+tactic: lateral-movement
+description: >
+  Adversaries authenticate as a user using the account's NTLM hash directly,
+  without needing to know or crack the plaintext password.
+rules:
+  - id: 8da6d097-273f-4816-b9c0-7a38a1ffa9c7
+    title: Possible Pass-the-Hash Logon via RunAs /netonly
+    path: rules/lateral_movement_pass_the_hash.yml

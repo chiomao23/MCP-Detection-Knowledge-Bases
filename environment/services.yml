@@ -1,0 +1,24 @@
+# Critical services in this environment and what's at stake if compromised.
+# Edit this file to reflect your real services — the entries below are a
+# placeholder example showing the expected shape, not a real inventory.
+# Exposed via the detection://environment/services MCP resource.
+services:
+  - name: Active Directory Domain Services
+    host: DC01
+    criticality: critical
+    impact_if_compromised: >
+      Full domain compromise — credential theft, unrestricted lateral
+      movement, and persistence across every joined host.
+
+  - name: IIS / Web Application
+    host: WEB01
+    criticality: high
+    impact_if_compromised: >
+      Customer-facing data exposure or defacement; internet-exposed, so also
+      a likely initial-access pivot point into the internal network.
+
+  - name: SQL Server
+    host: SQL01
+    criticality: critical
+    impact_if_compromised: >
+      Exfiltration or tampering of the primary application database.

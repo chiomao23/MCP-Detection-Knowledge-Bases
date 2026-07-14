@@ -1,0 +1,10 @@
+technique_id: T1021.002
+name: "Remote Services: SMB/Windows Admin Shares"
+tactic: lateral-movement
+description: >
+  Adversaries use valid credentials to access hidden administrative shares
+  (ADMIN$, C$) over SMB, commonly to stage tools or execute commands remotely.
+rules:
+  - id: c1b6c6cf-b0f6-4088-bf3c-4e6b90adf8ea
+    title: Remote Access to Windows Administrative Share
+    path: rules/lateral_movement_admin_share_access.yml

@@ -1,0 +1,34 @@
+# Example past-investigation case file — placeholder illustrating the schema,
+# not a real incident. Edit/replace with real case data as investigations happen.
+# Exposed via the detection://investigations MCP resources.
+case_id: CASE-2026-0001
+title: Mimikatz LSASS dump on WKS-042
+date: 2026/03/12
+status: closed
+severity: high
+techniques:
+  - T1003.001
+hosts:
+  - WKS-042
+analyst: soc-analyst-1
+summary: >
+  EDR/Sysmon alerted on procdump.exe accessing lsass.exe with a suspicious
+  GrantedAccess mask shortly after a phishing attachment was opened on
+  WKS-042.
+timeline:
+  - timestamp: "2026-03-12T14:22:03Z"
+    event: Sysmon EventID 10 ProcessAccess — procdump.exe -> lsass.exe, GrantedAccess 0x1fffff
+  - timestamp: "2026-03-12T14:23:10Z"
+    event: Analyst isolated WKS-042 via EDR network containment
+  - timestamp: "2026-03-12T14:40:00Z"
+    event: Dropped dump file confirmed malicious via hash lookup; host reimaged
+detecting_rules:
+  - rules/credential_dumping_lsass_access.yml
+outcome: >
+  Confirmed true positive. The credential dumping attempt was interrupted
+  before any dumped material left the host. WKS-042 was reimaged and the
+  affected user's credentials were rotated.
+lessons_learned: >
+  Detection fired correctly and fast. Follow-up: block procdump.exe execution
+  by policy outside of an IT admin context.
+references: []

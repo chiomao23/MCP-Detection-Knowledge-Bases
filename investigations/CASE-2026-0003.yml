@@ -1,0 +1,32 @@
+# Example past-investigation case file — placeholder illustrating the schema,
+# not a real incident. Edit/replace with real case data as investigations happen.
+# Exposed via the detection://investigations MCP resources.
+case_id: CASE-2026-0003
+title: DCSync alert from Azure AD Connect
+date: 2026/06/20
+status: false_positive
+severity: critical
+techniques:
+  - T1003.006
+hosts:
+  - DC01
+analyst: soc-analyst-1
+summary: >
+  The "Active Directory DCSync Replication Request" rule fired for a
+  non-DC principal issuing DS-Replication-Get-Changes — traced to the Azure
+  AD Connect sync account performing its normal scheduled directory sync.
+timeline:
+  - timestamp: "2026-06-20T02:00:11Z"
+    event: EventID 4662 with AccessMask 0x100 and replication GUIDs for account MSOL_xxxxxxxx
+  - timestamp: "2026-06-20T08:15:00Z"
+    event: Analyst confirmed the MSOL_ account is the documented Azure AD Connect sync account
+detecting_rules:
+  - rules/credential_access_dcsync.yml
+outcome: >
+  Confirmed false positive — legitimate Azure AD Connect replication, exactly
+  the scenario already called out in the rule's own falsepositives field.
+lessons_learned: >
+  Add an explicit exclusion for the known Azure AD Connect sync account
+  (SubjectUserName) to rules/credential_access_dcsync.yml's filter, rather
+  than relying on analysts to recognize it every time this fires.
+references: []

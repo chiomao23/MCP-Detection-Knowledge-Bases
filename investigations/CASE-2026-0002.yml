@@ -1,0 +1,36 @@
+# Example past-investigation case file — placeholder illustrating the schema,
+# not a real incident. Edit/replace with real case data as investigations happen.
+# Exposed via the detection://investigations MCP resources.
+case_id: CASE-2026-0002
+title: Kerberoasting sweep against service accounts
+date: 2026/05/02
+status: closed
+severity: medium
+techniques:
+  - T1558.003
+hosts:
+  - DC01
+analyst: soc-analyst-2
+summary: >
+  A burst of RC4-encrypted TGS requests (EventID 4769) for multiple
+  SPN-bearing service accounts was observed from a single workstation over a
+  short window, consistent with an offline Kerberoasting sweep.
+timeline:
+  - timestamp: "2026-05-02T09:14:00Z"
+    event: 14 EventID 4769 requests with TicketEncryptionType 0x17 within 90 seconds, all from WKS-118
+  - timestamp: "2026-05-02T09:20:00Z"
+    event: Analyst confirmed the WKS-118 user account had no legitimate reason to request those SPNs
+  - timestamp: "2026-05-02T10:00:00Z"
+    event: Affected service account passwords rotated to long random values
+detecting_rules:
+  - rules/credential_access_kerberoasting.yml
+outcome: >
+  Confirmed true positive (Rubeus-style ticket harvesting from a compromised
+  workstation). Service account passwords were rotated; WKS-118 was
+  investigated separately for initial access.
+lessons_learned: >
+  The existing rule only reaches "partial" coverage (medium level) — consider
+  raising it to high/critical given this confirmed real-world hit, and adding
+  a burst/volume-based selection (many 4769 requests in a short window from
+  one source) rather than matching on a single ticket.
+references: []

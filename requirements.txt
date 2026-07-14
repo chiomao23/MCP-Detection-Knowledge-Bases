@@ -1,0 +1,12 @@
+# Official MCP Python SDK (includes FastMCP + the `mcp` CLI/dev tools)
+mcp[cli]>=1.2.0
+
+# Hayabusa itself is a standalone compiled binary (Rust), not a pip package —
+# install it separately and make sure it's on PATH (or set HAYABUSA_PATH).
+# See: https://github.com/Yamato-Security/hayabusa
+#
+# Parsing Hayabusa's JSON/JSONL/CSV scan output uses only the Python standard
+# library (json, csv) — no extra dependency needed for that. But Hayabusa's
+# *rule files* (used by get_hayabusa_rules) are Sigma-style YAML, which the
+# standard library can't parse.
+pyyaml>=6.0

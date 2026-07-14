@@ -1,0 +1,11 @@
+technique_id: T1547.008
+name: "Boot or Logon Autostart Execution: LSASS Driver"
+tactic: persistence
+description: >
+  Adversaries register a malicious Security Support Provider (SSP) so the LSA
+  loads it at boot, giving persistent access and often logging plaintext
+  credentials on every logon (e.g. mimikatz's memssp).
+rules:
+  - id: c0f5a3e6-6d47-4c38-ac09-ac3fdeea3ef4
+    title: New LSA Security Package Registered via Registry
+    path: rules/persistence_lsa_security_package.yml

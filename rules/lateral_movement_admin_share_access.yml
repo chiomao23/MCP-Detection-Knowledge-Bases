@@ -1,0 +1,26 @@
+title: Remote Access to Windows Administrative Share
+id: c1b6c6cf-b0f6-4088-bf3c-4e6b90adf8ea
+status: experimental
+description: >
+  Detects a remote logon session accessing a hidden administrative share
+  (ADMIN$ or C$), commonly used for lateral movement to stage tools or
+  execute commands via SMB (e.g. PsExec-style techniques).
+references:
+  - https://attack.mitre.org/techniques/T1021/002/
+author: mcp-hayabusa detection knowledge base
+date: 2026/07/14
+tags:
+  - attack.lateral-movement
+  - attack.t1021.002
+logsource:
+  category: share_access
+  product: windows
+detection:
+  selection:
+    ShareName:
+      - '\\*\ADMIN$'
+      - '\\*\C$'
+  condition: selection
+falsepositives:
+  - Legitimate remote administration (backup agents, software deployment tools)
+level: medium

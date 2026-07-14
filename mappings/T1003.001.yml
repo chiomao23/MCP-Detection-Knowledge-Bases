@@ -1,0 +1,10 @@
+technique_id: T1003.001
+name: "OS Credential Dumping: LSASS Memory"
+tactic: credential-access
+description: >
+  Adversaries read credential material out of LSASS process memory (e.g. via
+  Mimikatz) instead of touching disk-based credential stores.
+rules:
+  - id: ff1c0ab4-c897-4916-8ceb-40b2ca88ecde
+    title: Suspicious Process Access to LSASS Memory
+    path: rules/credential_dumping_lsass_access.yml

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "hayabusa": {
+      "type": "stdio",
+      "command": "py",
+      "args": ["-3.13", "server.py"],
+      "cwd": "C:\\Users\\Chioma\\mcp-hayabusa",
+      "env": {}
+    }
+  }
+}

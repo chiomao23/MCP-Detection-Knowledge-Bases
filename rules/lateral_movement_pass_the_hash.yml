@@ -1,0 +1,28 @@
+title: Possible Pass-the-Hash Logon via RunAs /netonly
+id: 8da6d097-273f-4816-b9c0-7a38a1ffa9c7
+status: experimental
+description: >
+  Detects a NewCredentials-type logon (LogonType 9) created via the "seclogo"
+  logon process, the signature left by "runas /netonly" — the standard way
+  tools like Mimikatz inject a stolen NTLM hash into a new logon session for
+  Pass-the-Hash lateral movement without needing the plaintext password.
+references:
+  - https://attack.mitre.org/techniques/T1550/002/
+author: mcp-hayabusa detection knowledge base
+date: 2026/07/14
+tags:
+  - attack.lateral-movement
+  - attack.defense-evasion
+  - attack.t1550.002
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4624
+    LogonType: 9
+    LogonProcessName: 'seclogo'
+  condition: selection
+falsepositives:
+  - Legitimate use of "runas /netonly" by administrators for cross-domain work
+level: medium

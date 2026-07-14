@@ -1,0 +1,10 @@
+{
+  "enabledMcpjsonServers": [
+    "hayabusa"
+  ],
+  "permissions": {
+    "allow": [
+      "Bash(time py -3.13 -c ' *)"
+    ]
+  }
+}

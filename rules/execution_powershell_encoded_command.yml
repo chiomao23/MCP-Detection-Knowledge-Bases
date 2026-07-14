@@ -1,0 +1,29 @@
+title: PowerShell Execution with Encoded Command
+id: 40b63b26-50a5-4ea4-9d83-ea55d32e6ffb
+status: experimental
+description: >
+  Detects powershell.exe invoked with an encoded/base64 command-line argument,
+  a common technique for hiding the actual command being run from casual
+  inspection and simple string-based logging.
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+author: mcp-hayabusa detection knowledge base
+date: 2026/07/14
+tags:
+  - attack.execution
+  - attack.t1059.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith: '\powershell.exe'
+    CommandLine|contains:
+      - '-enc '
+      - '-EncodedCommand'
+      - ' -e '
+      - '-ec '
+  condition: selection
+falsepositives:
+  - Legitimate administrative scripts that pass encoded arguments
+level: medium

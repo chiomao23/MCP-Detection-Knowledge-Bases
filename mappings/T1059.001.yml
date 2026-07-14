@@ -1,0 +1,11 @@
+technique_id: T1059.001
+name: "Command and Scripting Interpreter: PowerShell"
+tactic: execution
+description: >
+  Adversaries abuse PowerShell for execution, frequently using an encoded
+  (base64) command argument to obscure the actual script from casual
+  inspection or simple string-matching logging.
+rules:
+  - id: 40b63b26-50a5-4ea4-9d83-ea55d32e6ffb
+    title: PowerShell Execution with Encoded Command
+    path: rules/execution_powershell_encoded_command.yml

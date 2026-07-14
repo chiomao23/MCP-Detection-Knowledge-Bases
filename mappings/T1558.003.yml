@@ -1,0 +1,10 @@
+technique_id: T1558.003
+name: "Steal or Forge Kerberos Tickets: Kerberoasting"
+tactic: credential-access
+description: >
+  Adversaries request Kerberos service tickets (TGS) for accounts with an SPN
+  and crack them offline to recover the service account's plaintext password.
+rules:
+  - id: 8ef19cf2-7443-4c76-bdc9-8b6b1a1ccfae
+    title: Kerberoasting - Suspicious Kerberos Service Ticket Request
+    path: rules/credential_access_kerberoasting.yml
