@@ -1,0 +1,12 @@
+technique_id: T1003.002
+name: "OS Credential Dumping: Security Account Manager"
+tactic: credential-access
+description: >
+  Adversaries dump the SAM registry hive (plus the supporting SECURITY and
+  SYSTEM hives needed to decrypt it) to extract local account password
+  hashes for offline cracking or pass-the-hash, rather than reading
+  credentials out of LSASS process memory.
+rules:
+  - id: 46394d2d-e55b-4156-b5c2-7b70f9cdb4f8
+    title: SAM/SECURITY/SYSTEM Registry Hive Dump via reg.exe
+    path: rules/credential_access_sam_dump.yml
